@@ -39,6 +39,10 @@ jobs:
           java-version: "21"
 
       - uses: android-actions/setup-android@v3
+        with:
+          # O pacote legado "tools" saiu do repositório do SDK; os pacotes
+          # necessários são instalados por scripts/install-android-sdk.sh.
+          packages: ""
 
       - name: Install Android SDK packages
         run: ./scripts/install-android-sdk.sh
